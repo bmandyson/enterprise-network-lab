@@ -1,5 +1,5 @@
 ## Enterprise Multi-Site Lab Summary
-
+![Enterprise Multi-Site Network Topology](topology.png)
 ### Topology & Addressing
 * **Main site VLANs:** Segmented user and guest networks into `/26` subnets (`10.10.10.0/26` for VLAN 10, `10.10.10.64/26` for VLAN 20, and `10.10.10.128/26` for VLAN 30), with centralized DHCP served from `10.10.10.135`.
 * **Branch site VLANs:** Configured router-on-a-stick subinterfaces on `Branch_Router` for VLAN 10 (`192.168.1.0/26`, gateway `192.168.1.1`), VLAN 20 (`192.168.1.64/26`), and native/management VLAN 99 (`192.168.1.128/26`), relaying DHCP requests to `10.10.10.135`.
