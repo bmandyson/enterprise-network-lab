@@ -1,0 +1,135 @@
+Exported from device
+HQ_Router#sh running-config 
+Building configuration...
+
+Current configuration : 1764 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname HQ_Router
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username MNDY secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name MNDY.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ ip address 10.10.255.1 255.255.255.252
+ mtu 1476
+ tunnel source Serial0/1/0
+ tunnel destination 203.0.113.6
+!
+!
+interface GigabitEthernet0/0/0
+ ip address 10.10.10.194 255.255.255.252
+ ip ospf 1 area 0
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ ip address 10.10.10.198 255.255.255.252
+ ip ospf 1 area 0
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface Serial0/1/0
+ ip address 203.0.113.1 255.255.255.252
+ ip nat outside
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+!
+interface Serial0/2/0
+ no ip address
+ clock rate 2000000
+!
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan2
+ mac-address 0090.0ca5.6d01
+ no ip address
+ ip ospf 1 area 0
+ ip nat inside
+!
+interface Vlan20
+ mac-address 0090.0ca5.6d02
+ no ip address
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.10.10.192 0.0.0.3 area 0
+ network 10.10.10.196 0.0.0.3 area 0
+ network 10.10.255.0 0.0.0.3 area 0
+ default-information originate
+!
+ip nat inside source list NAT interface Serial0/1/0 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list standard NAT
+ permit 10.10.10.0 0.0.0.255
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+!
+!
+end
