@@ -5,7 +5,7 @@ Issue:
 
 Hosts on VLAN 20 (10.10.10.64/26) could ping other hosts inside VLAN 20, but pings to VLAN 10 (10.10.10.0/26) and VLAN 30 (10.10.10.128/26) failed.
 
-Why:
+Why it happened:
 
 Checking interface Vlan20 on M-switch0 showed a /24 mask (255.255.255.0) instead of /26 (255.255.255.192). With /24, 10.10.10.66/24 overlapped both VLAN 10 and VLAN 30, so M-switch0 treated those subnets as directly connected on Vlan20 and sent ARP requests out Vlan20 instead of routing between SVIs.
 text
