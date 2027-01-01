@@ -15,3 +15,6 @@
 * **VTY access control:** Restricted virtual terminal lines (`0`–`15`, adjusting for router line ranges where needed) to authenticate against the local user database and accept SSH only, disabling Telnet.
 * **Per-device SSHv2 setup:** Ordered global hardening settings before VTY line configuration for clean rollouts, paired with unique hostnames, an IP domain name, 1024-bit (or larger) RSA key pairs, and explicit SSHv2 enforcement on each router and switch.
 
+
+- **Topology file:** [`lab/enterprise-network-lab.pkt`](lab/enterprise-network-lab.pkt)
+- **Packet Tracer version:** 9.0.0.0810
