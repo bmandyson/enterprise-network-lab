@@ -1,0 +1,246 @@
+Configuration exported from M-switch0 
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname M-switch0
+!
+!
+no profinet
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+username MNDY secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name MNDY.com
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10 priority 24576
+spanning-tree vlan 20 priority 28672
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,99
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/4
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/5
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/6
+ no switchport
+ spanning-tree portfast
+ no ip address
+ duplex auto
+ speed auto
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/7
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/0/24
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ switchport access vlan 98
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ switchport access vlan 98
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0006.2a91.1401
+ ip address 10.10.10.2 255.255.255.192
+ ip helper-address 10.10.10.135
+ ip ospf 1 area 0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 255
+ standby 10 preempt
+!
+interface Vlan20
+ mac-address 0006.2a91.1402
+ ip address 10.10.10.66 255.255.255.192
+ ip helper-address 10.10.10.135
+ ip ospf 1 area 0
+ standby 20 ip 10.10.10.65
+ standby 20 preempt
+!
+interface Vlan30
+ description this network MUST have a dhcp lease timeout for end users
+ mac-address 0006.2a91.1403
+ ip address 10.10.10.131 255.255.255.192
+ ip ospf 1 area 0
+ standby 30 ip 10.10.10.129
+ standby 30 priority 110
+ standby 30 preempt
+!
+router ospf 1
+ log-adjacency-changes
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended Block-GUESTS
+ permit udp host 10.10.10.135 any range bootps bootpc
+ deny ip any 10.10.10.0 0.0.0.63
+ deny ip any 10.10.10.64 0.0.0.63
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
